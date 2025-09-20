@@ -5,13 +5,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mohammadassad.singlepageview.data.model.CatImage
-import com.mohammadassad.singlepageview.data.repository.CatRepository
+import com.mohammadassad.singlepageview.domain.model.CatImage
+import com.mohammadassad.singlepageview.domain.usecase.GetRandomCatImageUseCase
 import kotlinx.coroutines.launch
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
-class DetailViewModel(
-    private val catRepository: CatRepository
-) : ViewModel() {
+class DetailViewModel : ViewModel(), KoinComponent {
+    
+    private val getRandomCatImageUseCase: GetRandomCatImageUseCase by inject()
     
     var catImage by mutableStateOf<CatImage?>(null)
         private set
@@ -28,7 +30,7 @@ class DetailViewModel(
             errorMessage = null
             println("DetailViewModel: Starting API call...")
             
-            catRepository.getRandomCatImage()
+            getRandomCatImageUseCase()
                 .onSuccess { image ->
                     println("DetailViewModel: API call successful, image: $image")
                     catImage = image

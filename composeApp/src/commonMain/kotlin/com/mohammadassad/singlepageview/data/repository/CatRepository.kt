@@ -1,12 +1,17 @@
 package com.mohammadassad.singlepageview.data.repository
 
 import com.mohammadassad.singlepageview.data.api.CatApiService
-import com.mohammadassad.singlepageview.data.model.CatImage
+import com.mohammadassad.singlepageview.data.mapper.CatImageMapper
+import com.mohammadassad.singlepageview.domain.model.CatImage
+import com.mohammadassad.singlepageview.domain.repository.CatRepository as DomainCatRepository
 
-class CatRepository(
+class CatRepositoryImpl(
     private val catApiService: CatApiService
-) {
-    suspend fun getRandomCatImage(): Result<CatImage> {
+) : DomainCatRepository {
+    override suspend fun getRandomCatImage(): Result<CatImage> {
         return catApiService.getRandomCatImage()
+            .map { dataCatImage ->
+                CatImageMapper.toDomain(dataCatImage)
+            }
     }
 }
